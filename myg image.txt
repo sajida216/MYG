@@ -1,0 +1,5 @@
+<img class=" w-full h-fit cm-image" alt="975450" title="975450" id="det_img_975450" width="1728" height="713" src="https://www.myg.in/images/promo/56/GALAXY.jpg__2_.jpeg">
+<img loading="lazy" class=" w-full h-fit cm-image" alt="washing machine" title="washing machine" id="det_img_945909" width="1728" height="713" src="https://www.myg.in/images/promo/53/WASH-JAN-2.png">
+<img loading="lazy" class=" w-full h-fit cm-image" alt="561350" title="561350" id="det_img_561350" width="1728" height="713" src="https://www.myg.in/images/promo/126/Purifier-Jan__1_.png">
+<img loading="lazy" class=" w-full h-fit cm-image" alt="521911" title="521911" id="det_img_521911" width="1728" height="713" src="https://www.myg.in/images/promo/46/Ref-2__1_.png">
+<img loading="lazy" class=" w-full h-fit cm-image" alt="815259" title="815259" id="det_img_815259" width="1728" height="713" src="https://www.myg.in/images/promo/46/kITCHEN-APPLIANCES.png">

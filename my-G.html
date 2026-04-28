@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <title>Document</title>
+    <style>
+        body {
+            margin-top: 20px;
+            background-color: white;
+        }
+
+        .color {
+            color: rgb(8, 132, 241);
+        }
+
+        .family {
+            font-family: sans-serif;
+        }
+
+        h2 {
+            font-family: sans-serif;
+        }
+
+        .searchbar {
+            width: 700px;
+            height: 50px;
+            margin-left: 20px;
+            border-radius: 5px;
+            font-size: large;
+            color: rgb(10, 10, 10);
+            padding: 10px 10px 10px 35px;
+            border: 1px solid rgba(155, 151, 151, 0.52);
+        }
+
+        .logo {
+            width: 70px;
+            height: 40px;
+        }
+
+        .nav-icon {
+            border: 1px solid rgba(155, 151, 151, 0.52);
+            border-radius: 5px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: space-evenly;
+
+        }
+
+        .fa-solid {
+            color: rgb(8, 132, 241);
+            font-size: 23px;
+            display: flex;
+            align-items: center;
+            /* margin-left: 10px; */
+        }
+
+        /* .search-container {
+            position: relative;
+            width: 250px;
+        } */
+
+        .search-icon {
+            position: relative;
+            left: 30px;
+            top: 40px;
+
+        }
+
+        .searchbar:hover {
+            border: 1px solid rgb(8, 132, 241);
+        }
+
+        .nav-icon:hover {
+            border: 1px solid rgb(8, 132, 241);
+        }
+
+        .label-image {
+            /* width: 1200px; */
+            height: 400px;
+            border-radius: 20px;
+            transition: 0.3s ease-in-out, transform 0.3s;
+        }
+
+        .label-image:hover {
+            transform: scale(1.03);
+
+        }
+
+        .launch-img {
+            border-radius: 10px;
+            transition: 0.3s ease-in, transform 0.3s;
+        }
+
+        .launch-img:hover {
+            transform: scale(1.03);
+        }
+
+        .deal-applcns {
+            width: 500px;
+            height: 350px;
+            border-radius: 15px;
+            transition: 0.3s ease-in, transform 0.3s;
+        }
+
+        .deal-applcns:hover {
+            transform: scale(1.03);
+        }
+
+        .delivery {
+            background-color: #12DAA9;
+            width: 100px;
+            height: 30px;
+            font-size: 13px;
+            font-family: sans-serif;
+            font-weight: bold;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .offr-image {
+            border-radius: 20px;
+            transition: 0.3s ease-in, transform 0.3s;
+        }
+
+        .offr-image:hover {
+            transform: scale(1.03);
+        }
+
+        .features:hover {
+            color: rgb(8, 132, 241);
+        }
+
+        .button {
+            background-color: rgb(8, 132, 241);
+            border: none;
+            color: white;
+            height: 30px;
+            width: 150px;
+            border-radius: 7px;
+        }
+
+        .button:hover {
+            background-color: rgb(9, 92, 164);
+            ;
+        }
+
+        .card-icon {
+            border: 1px solid rgb(181, 177, 177);
+            border-radius: 6px;
+            display: flex;
+            width: 40px;
+            height: 30px;
+
+        }
+
+        .card-icon:hover {
+            border: 1px solid rgb(8, 132, 241);
+        }
+
+        .head-phone-icone {
+            position: fixed;
+            bottom: 50px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 190px;
+            width: 60px;
+            height: 60px;
+            background-color: rgb(8, 132, 241);
+
+        }
+
+        .side-item {
+            position: absolute;
+            /* bottom: 70px; */
+            /* right: 0; */
+            width: 260px;
+            height: 280px;
+            background: rgb(165, 206, 245);
+            border-radius: 210px;
+            display: none;
+            /* transition: 0.3s ease-in-out ,transform 0.3s; */
+        }
+
+        .btn {
+            border: none;
+            background-color: rgb(8, 132, 241);
+            cursor: pointer;
+        }
+
+        .btn:focus+.side-item {
+            display: block;
+            /* transform:scale(1.03); */
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <!-- navbar -->
+        <div style="display: flex; justify-content: space-evenly; " class="container-fluid">
+            <img class="logo"
+                src="data:image/jpeg;base64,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"
+                alt="image">
+            <div style="margin-top: 12px; margin-left: 11px;">
+                <i class="fa-solid  fa-bars "></i>
+            </div>
+            <div style="position: relative; top: -22px;">
+                <i class="fa-solid fa-magnifying-glass search-icon "></i>
+                <input type="search" placeholder="search products" class="searchbar">
+            </div>
+            <div class="nav-icon">
+                <i class="fa-solid fa-signal"></i>
+            </div>
+
+            <div class="nav-icon">
+                <i class="fa-solid fa-heart" style="margin-left: 2px; gap: 12px; "></i>
+            </div>
+            <div class="nav-icon">
+                <i class="fa-solid fa-user" style="margin-left: 2px;"></i>
+            </div>
+            <div class="nav-icon">
+                <i class="fa-solid fa-cart-shopping" style="margin-left: 2px;"></i>
+            </div>
+
+
+        </div>
+
+        <div style="margin-top: 30px; display: flex; align-items: center; justify-content: center;">
+            <img width="90%" src="https://www.myg.in/images/promo/56/GALAXY.jpg__2_.jpeg" class="label-image">
+        </div>
+
+        <!-- <div> -->
+        <h2>Latest Launches</h2>
+        <div>
+            <img class="launch-img" alt="1stmg" width="400px" height="250px"
+                src="https://www.myg.in/images/promo/124/x300-web.jpg">
+            <img class="launch-img" alt="2nd img" width="400px" height="250px"
+                src="https://www.myg.in/images/promo/126/reno-web_1.jpg">
+            <img class="launch-img" alt="3rd img" width="300px" height="250px"
+                src="https://www.myg.in/images/promo/126/realme-web_1.jpg">
+        </div>
+        <!-- </div> -->
+
+        <h2>Deals on Home Appliances</h2>
+        <div style="display: flex; justify-content: space-evenly;">
+            <img class="deal-applcns" src="https://www.myg.in/images/promo/126/AC-WEB.jpg.jpeg">
+            <img class="deal-applcns" src="https://www.myg.in/images/promo/126/ref-web.jpg.jpeg">
+        </div>
+        <div style="margin-top: 20px;">
+            <img class="offr-image" width="1100" height="270px" src="https://www.myg.in/images/promo/126/Mobile.png">
+        </div>
+        <!-- oppo -->
+        <div style="display: flex; gap: 15px; flex-direction: row; flex-wrap: wrap; justify-content:space-evenly;">
+
+            <div style="margin-top: 20px;
+       background-color: rgb(255, 255, 255); width: 300px; height: 530px;">
+                <div style=" background-color: rgba(188, 181, 181, 0.282); padding: 10px; border-radius: 9px;">
+                    <img width="260" height="260"
+                        src="https://www.myg.in/images/thumbnails/260/260/detailed/125/-original-imahjgt2gbtgheym-removebg-preview__1_.png.png">
+                </div>
+
+                <div class="delivery">
+                    2Fast Delivery
+                </div>
+
+                <div style="display: flex;  align-items: center;  gap: 10px; margin-top: 10px;">
+                    <h2 style="  margin: 0; color: rgb(8, 132, 241);">53,999</h2>
+                    <span
+                        style="background-color: aliceblue; padding: 5px 10px; color: rgb(8, 132, 241); font-weight: bold;">
+                        -19%
+                    </span>
+                </div>
+
+                <p class="family" style="color: rgb(170, 180, 180);">MRP:<s>46,99.00</s></p>
+                <p class="features family">OPPO Reno 15 | 5G | 12G | 512 G | Twilihgt blue</p>
+                <p style="color: green;" class="family">In stock</p>
+
+                <div style="display: flex; justify-content:space-between;"><button class="button"> Add to cart</button>
+                    <div class="card-icon"><i class="fa-solid fa-heart "
+                            style="font-size: 20px; align-items: center; justify-content: center; margin-left: 10px;"></i>
+                    </div>
+                    <div class="card-icon"><i class="fa-solid fa-signal "
+                            style="font-size: 15px; align-items: center; justify-content: center; margin-left: 10px;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- reno -->
+            <div style="margin-top: 20px;
+       background-color: rgb(255, 255, 255); width: 300px; height: 530px; ">
+                <div style=" background-color: rgba(188, 181, 181, 0.282); padding: 10px; border-radius: 9px;">
+                    <img width="260" height="260"
+                        src="https://www.myg.in/images/thumbnails/260/260/detailed/127/Tecno-pova-curve-2-5g-storm-titanium-8gb-128gb-Front-Back-View.webp.png">
+                </div>
+
+                <div class="delivery">
+                    2Fast Delivery
+                </div>
+
+                <div style="display: flex;  align-items: center;  gap: 10px; margin-top: 10px;">
+                    <h2 style="  margin: 0; color: rgb(8, 132, 241);">53,999</h2>
+                    <span
+                        style="background-color: aliceblue; padding: 5px 10px; color: rgb(8, 132, 241); font-weight: bold;">
+                        -19%
+                    </span>
+                </div>
+
+                <p class="family" style="color: rgb(170, 180, 180);">MRP:<s>46,99.00</s></p>
+                <p class="features family">Tecno Pova curve 2 5G | 8 GB | 256 GB | Storm Titanium</p>
+                <p style="color: green;" class="family">In stock</p>
+
+                <div style="display: flex; justify-content:space-between;"><button class="button"> Add to cart</button>
+                    <div class="card-icon"><i class="fa-solid fa-heart "
+                            style="font-size: 20px; align-items: center; justify-content: center; margin-left: 10px;"></i>
+                    </div>
+                    <div class="card-icon"><i class="fa-solid fa-signal "
+                            style="font-size: 15px; align-items: center; justify-content: center; margin-left: 10px;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- oppo pink -->
+            <div style="margin-top: 20px;
+       background-color: rgb(255, 255, 255); width: 300px; height: 530px; ">
+                <div style=" background-color: rgba(188, 181, 181, 0.282); padding: 10px; border-radius: 9px;">
+                    <img width="260" height="260"
+                        src="https://www.myg.in/images/thumbnails/260/260/detailed/127/Oppo-reno-15c-5g-afterglow-pink-8gb-256gb-Front-Back-View.webp.png"
+                        g">
+                </div>
+
+                <div class="delivery">
+                    2Fast Delivery
+                </div>
+
+                <div style="display: flex;  align-items: center;  gap: 10px; margin-top: 10px;">
+                    <h2 style="  margin: 0; color: rgb(8, 132, 241);">53,999</h2>
+                    <span
+                        style="background-color: aliceblue; padding: 5px 10px; color: rgb(8, 132, 241); font-weight: bold;">
+                        -19%
+                    </span>
+                </div>
+
+                <p class="family" style="color: rgb(170, 180, 180);">MRP:<s>46,99.00</s></p>
+                <p class="features family">oppo Reno 15c 5G | 12GB | 256GB | Afterglow Pink</p>
+                <p style="color: green;" class="family">In stock</p>
+
+                <div style="display: flex; justify-content:space-between;"><button class="button"> Add to cart</button>
+                    <div class="card-icon"><i class="fa-solid fa-heart "
+                            style="font-size: 20px; align-items: center; justify-content: center; margin-left: 10px;"></i>
+                    </div>
+                    <div class="card-icon"><i class="fa-solid fa-signal "
+                            style="font-size: 15px; align-items: center; justify-content: center; margin-left: 10px;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- oppo -->
+            <div style="margin-top: 20px;
+       background-color: rgb(255, 255, 255); width: 300px; height: 530px; ">
+                <div style=" background-color: rgba(188, 181, 181, 0.282); padding: 10px; border-radius: 9px;">
+                    <img width="260" height="260"
+                        src="https://www.myg.in/images/thumbnails/260/260/detailed/125/-original-imahjgt2gbtgheym-removebg-preview__1_.png.png">
+                </div>
+
+                <div class="delivery">
+                    2Fast Delivery
+                </div>
+
+                <div style="display: flex;  align-items: center;  gap: 10px; margin-top: 10px;">
+                    <h2 style="  margin: 0; color: rgb(8, 132, 241);">53,999</h2>
+                    <span
+                        style="background-color: aliceblue; padding: 5px 10px; color: rgb(8, 132, 241); font-weight: bold;">
+                        -19%
+                    </span>
+                </div>
+
+                <p class="family" style="color: rgb(170, 180, 180);">MRP:<s>46,99.00</s></p>
+                <p class="features family">OPPO Reno 15 | 5G | 12G | 512 G | Twilihgt blue</p>
+                <p style="color: green;" class="family">In stock</p>
+
+                <div style="display: flex; justify-content:space-between;"><button class="button"> Add to cart</button>
+                    <div class="card-icon"><i class="fa-solid fa-heart "
+                            style="font-size: 20px; align-items: center; justify-content: center; margin-left: 10px;"></i>
+                    </div>
+                    <div class="card-icon"><i class="fa-solid fa-signal "
+                            style="font-size: 15px; align-items: center; justify-content: center; margin-left: 10px;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- oppo -->
+            <div style="margin-top: 20px;
+       background-color: rgb(255, 255, 255); width: 300px; height: 530px; ">
+                <div style=" background-color: rgba(188, 181, 181, 0.282); padding: 10px; border-radius: 9px;">
+                    <img width="260" height="260"
+                        src="https://www.myg.in/images/thumbnails/260/260/detailed/125/-original-imahjgt2gbtgheym-removebg-preview__1_.png.png">
+                </div>
+
+                <div class="delivery">
+                    2Fast Delivery
+                </div>
+
+                <div style="display: flex;  align-items: center;  gap: 10px; margin-top: 10px;">
+                    <h2 style="  margin: 0; color: rgb(8, 132, 241);">53,999</h2>
+                    <span
+                        style="background-color: aliceblue; padding: 5px 10px; color: rgb(8, 132, 241); font-weight: bold;">
+                        -19%
+                    </span>
+                </div>
+
+                <p class="family" style="color: rgb(170, 180, 180);">MRP:4<s>46,99.00</s></p>
+                <p class="features family">OPPO Reno 15 | 5G | 12G | 512 G | Twilihgt blue</p>
+                <p style="color: green;" class="family">In stock</p>
+
+                <div style="display: flex; justify-content:space-between;"><button class="button"> Add to cart</button>
+                    <div class="card-icon"><i class="fa-solid fa-heart "
+                            style="font-size: 20px; align-items: center; justify-content: center; margin-left: 10px;"></i>
+                    </div>
+                    <div class="card-icon"><i class="fa-solid fa-signal "
+                            style="font-size: 15px; align-items: center; justify-content: center; margin-left: 10px;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- oppo -->
+            <div style="margin-top: 20px;
+       background-color: rgb(255, 255, 255); width: 300px; height: 530px; ">
+                <div style=" background-color: rgba(188, 181, 181, 0.282); padding: 10px; border-radius: 9px;">
+                    <img width="260" height="260"
+                        src="https://www.myg.in/images/thumbnails/260/260/detailed/125/-original-imahjgt2gbtgheym-removebg-preview__1_.png.png">
+                </div>
+
+                <div class="delivery">
+                    2Fast Delivery
+                </div>
+
+                <div style="display: flex;  align-items: center;  gap: 10px; margin-top: 10px;">
+                    <h2 style="  margin: 0; color: rgb(8, 132, 241);">53,999</h2>
+                    <span
+                        style="background-color: aliceblue; padding: 5px 10px; color: rgb(8, 132, 241); font-weight: bold;">
+                        -19%
+                    </span>
+                </div>
+
+                <p class="family" style="color: rgb(170, 180, 180);">MRP:<s>46,99.00</s></p>
+                <p class="features family">OPPO Reno 15 | 5G | 12G | 512 G | Twilihgt blue</p>
+                <p style="color: green;" class="family">In stock</p>
+
+                <div style="display: flex; justify-content:space-between;"><button class="button"> Add to cart</button>
+                    <div class="card-icon"><i class="fa-solid fa-heart "
+                            style="font-size: 20px; align-items: center; justify-content: center; margin-left: 10px;"></i>
+                    </div>
+                    <div class="card-icon"><i class="fa-solid fa-signal "
+                            style="font-size: 15px; align-items: center; justify-content: center; margin-left: 10px;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- reno -->
+            <div style="margin-top: 20px;
+       background-color: rgb(255, 255, 255); width: 300px; height: 530px; ">
+                <div style=" background-color: rgba(188, 181, 181, 0.282); padding: 10px; border-radius: 9px;">
+                    <img width="260" height="260"
+                        src="https://www.myg.in/images/thumbnails/260/260/detailed/127/Tecno-pova-curve-2-5g-storm-titanium-8gb-128gb-Front-Back-View.webp.png">
+                </div>
+
+                <div class="delivery">
+                    2Fast Delivery
+                </div>
+
+                <div style="display: flex;  align-items: center;  gap: 10px; margin-top: 10px;">
+                    <h2 style="  margin: 0; color: rgb(8, 132, 241);">53,999</h2>
+                    <span
+                        style="background-color: aliceblue; padding: 5px 10px; color: rgb(8, 132, 241); font-weight: bold;">
+                        -19%
+                    </span>
+                </div>
+
+                <p class="family" style="color: rgb(170, 180, 180);">MRP:<s>46,99.00</s></p>
+                <p class="features family">Tecno Pova curve 2 5G | 8 GB | 256 GB | Storm Titanium</p>
+                <p style="color: green;" class="family">In stock</p>
+
+                <div style="display: flex; justify-content:space-between;"><button class="button"> Add to cart</button>
+                    <div class="card-icon"><i class="fa-solid fa-heart "
+                            style="font-size: 20px; align-items: center; justify-content: center; margin-left: 10px;"></i>
+                    </div>
+                    <div class="card-icon"><i class="fa-solid fa-signal "
+                            style="font-size: 15px; align-items: center; justify-content: center; margin-left: 10px;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- reno -->
+            <div style="margin-top: 20px;
+       background-color: rgb(255, 255, 255); width: 300px; height: 530px; ">
+                <div style=" background-color: rgba(188, 181, 181, 0.282); padding: 10px; border-radius: 9px;">
+                    <img width="260" height="260"
+                        src="https://www.myg.in/images/thumbnails/260/260/detailed/127/Tecno-pova-curve-2-5g-storm-titanium-8gb-128gb-Front-Back-View.webp.png">
+                </div>
+
+                <div class="delivery">
+                    2Fast Delivery
+                </div>
+
+                <div style="display: flex;  align-items: center;  gap: 10px; margin-top: 10px;">
+                    <h2 style="  margin: 0; color: rgb(8, 132, 241);">53,999</h2>
+                    <span
+                        style="background-color: aliceblue; padding: 5px 10px; color: rgb(8, 132, 241); font-weight: bold;">
+                        -19%
+                    </span>
+                </div>
+
+                <p class="family" style="color: rgb(170, 180, 180);">MRP:<s>46,99.00</s></p>
+                <p class="features family">Tecno Pova curve 2 5G | 8 GB | 256 GB | Storm Titanium</p>
+                <p style="color: green;" class="family">In stock</p>
+
+                <div style="display: flex; justify-content:space-between;"><button class="button"> Add to cart</button>
+                    <div class="card-icon"><i class="fa-solid fa-heart "
+                            style="font-size: 20px; align-items: center; justify-content: center; margin-left: 10px;"></i>
+                    </div>
+                    <div class="card-icon"><i class="fa-solid fa-signal "
+                            style="font-size: 15px; align-items: center; justify-content: center; margin-left: 10px;"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div>
+            <img src="https://www.myg.in/images/promo/120/landing-page_la8w-1i.jpg">
+        </div>
+
+        <div class="head-phone-icone">
+            <button class="btn">
+                <i class="fa-solid fa-headset" style="margin-left: 2px; color: white;"></i>
+            </button>
+            <div class="side-item">
+                <img width="40px" style="border-radius: 10px; position: relative; top: 160px; left: 20px;"
+                    src="data:image/jpeg;base64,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">
+                <img width="40px" style="border-radius: 10px; position: relative; top: 80px; left: -15px;"
+                    src="data:image/jpeg;base64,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">
+                <img width="40px" style="border-radius: 10px; position: relative;  top: 20px;"
+                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJgAAACUCAMAAABY3hBoAAAAe1BMVEUIZv////8AZP8AYv8AXP+Mqf8AYP9Dff/q7/9Iev/6/f8eav9pkv/4+v8AXv88ev8AWf9rl/+6zf8AVf8AUP/x9v+OrP/F1f8zcP9OhP9ekP9+of+Dpv95nv9Vi/9MgP+svv/S4P+0yP+muP+Wtv/h6v81df/N2v/b5P9cGW83AAACcElEQVR4nO3ajXKiMBSGYUzSiFDjD1qJIog/6P1f4dbp7My6rYcwcBJ39nuv4BnAkBOMIoQQQgghhBBCCDknpDZG3TNGShGac08apdN8YreLXVEUb8V+UVZNngozVzoYSuhsNdsflvUlGf3Z9HLbHE+7SmcyBEubvDzG09HTptPa+pfpVXm4PEd9lbz7vp3abK9JG+vzmvmGZXbZrvIPk/LDieUbpvLa0eUXZmzs6vIKU3bt7PIJ0x2ul0+YzFvXrjAwde3i8gdTruuEZ5hsOjz4PmGZ23rvHaYtsZUICut6wTzBRNP1gnmCzc9dXb5gndZWfzBtHXaGIWDK8U4m098liReY3LSjLsvTrpzl6b28Gdttwz9iirxtW5FstrlWSn8OvPeklFp7GH1l1eK62lWQCdfsaNdBBxq8syPtmodhRdGqplw3E+wgJSN3PFWwAxQhqBflJtzBjmyodX9vgsF0RcDiJshx0xdsSz36q2CuyCwI2DELB1PU+vqhXhT2Hu7Zj9QbAbPhVgsaNg73o6RhM8AAA+y/homH5iRMi59jgU0eak4ErJw8icOVruOHqJ11/KQbC4yAuHbleIcOATtw7DqGgBUvesV4znoGgPHMKAPAbizr7gCwJcuMMgDszHLQMgCsZBkFBoDxvCr7w2Keoa4/bPOqsPOrwnY8Y3Bv2JrnR9kfFjN9fOgNq5m+PvSGLZkO2HvDCqZDs94wrrOp3jCuWTNNHqMMyfdGF65vOCJ9iPwvm43S7zG5Ok3i4x8mcTbXX/2bR52AAQYYYIABBhhggAEGGGCAAQYYYIABBhhggAEGGGCAAQYYYO39AlkPM4hA6SrpAAAAAElFTkSuQmCC"
+                    alt="">
+            </div>
+
+        </div>
+
+        <div style=" display: flex; gap: 30px;">
+
+            <div class="family" style=" position: relative; left: 10px;">
+                <p style="font-weight: bold;">Buyer's Account</p>
+                <p>Sign in</p>
+                <p>Orders</p>
+                <p>Wish list</p>
+                <p>Comparision list</p>
+            </div>
+
+            <div class="family" style=" position: relative; left: 50px;">
+                <p style="font-weight: bold;">Buyer's Account</p>
+                <p>Blog</p>
+                <p>About Us</p>
+                <p>Corporate</p>
+                <p>Store Locator</p>
+                <p>Career</p>
+                <p>Terms and conditions</p>
+                <p>News & Events</p>
+                <p>FAQs</p>
+                <p>Privacy policy</p>
+            </div>
+
+            <div class="family" style=" position: relative; left: 80px;">
+                <p style="font-weight: bold;">Buyer's Account</p>
+                <p>myG Online Private Limited</p>
+                <p>KKK Green Tower,<br> Kuthiravattom, Puthiyara,<br> Kozhikode</p>
+                <p>+9123456789</p>
+                <p>sales@myg.in</p>
+            </div>
+
+        </div>
+
+        <div class="family" style="margin-top: 30px; margin-left: 10px;"> &copy; &nbsp; 2006 - 2026 myG Online Privet
+            Limited | myG Online </div>
+    </div>
+</body>
+
+</html>
